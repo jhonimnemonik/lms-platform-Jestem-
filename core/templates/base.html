@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Онлайн школа языков</title>
+</head>
+<body>
+
+<header>
+    <h1><a href="{% url 'landing' %}">Онлайн портал школы "Jestem"</a></h1>
+
+    <nav>
+        {% if user.is_authenticated %}
+            <span>Приветствуем <strong>{{ user.username }}</strong>!</span>
+            <a href="{% url 'dashboard' %}">Моё обучение</a>
+            <a href="{% url 'logout' %}">Выйти</a>
+        {% else %}
+            <a href="{% url 'login' %}">Войти</a>
+            <a href="{% url 'register' %}" style="font-weight: bold;">Регистрация</a>
+        {% endif %}
+    </nav>
+</header>
+
+<hr>
+
+{% block content %}
+{% endblock %}
+
+</body>
+</html>

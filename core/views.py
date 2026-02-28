@@ -1,6 +1,8 @@
 from django.shortcuts import redirect
 from django.views import View
 from django.views.generic import TemplateView
+from courses.models import Course
+from django.contrib.auth.mixins import LoginRequiredMixin
 
 
 class HomeView(View):
@@ -13,6 +15,10 @@ class HomeView(View):
 class LandingView(TemplateView):
     template_name = 'core/landing.html'
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['courses'] = Course.objects.all()
+        return context
 
-class DashboardView(TemplateView):
+class DashboardView(LoginRequiredMixin, TemplateView):
     template_name = 'core/dashboard.html'

@@ -1,3 +1,14 @@
-<h1>Добро пожаловать в языковую школу</h1>
+{% extends "base.html" %}
 
-<a href="/admin/">Войти</a>
+{% block content %}
+
+<h2>Наши курсы:</h2>
+
+{% for course in courses %}
+    <div>
+        <h3>{{ course.title }}</h3>
+        <p>{{ course.description }}</p>
+    </div>
+{% endfor %}
+
+{% endblock %}
