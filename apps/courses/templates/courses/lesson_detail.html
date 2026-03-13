@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ lesson.title }}</h1>
+
+<p>{{ lesson.content }}</p>
+
+{% if lesson.video_url %}
+    <iframe width="560" height="315" src="{{ lesson.video_url }}" frameborder="0" allowfullscreen></iframe>
+{% endif %}
+{% endblock %}
