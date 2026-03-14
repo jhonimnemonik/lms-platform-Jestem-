@@ -10,7 +10,7 @@ class CourseForm(forms.ModelForm):
 
     class Meta:
         model = Course
-        fields = ['title', 'description', 'price', 'is_published']
+        fields = ['title', 'slug', 'description', 'price', 'is_published']
 
 
 class LessonForm(forms.ModelForm):
@@ -18,4 +18,4 @@ class LessonForm(forms.ModelForm):
 
     class Meta:
         model = Lesson
-        fields = ['title', 'content', 'video_url', 'order']
+        fields = ['title', 'content', 'video_url', 'order', 'duration_minutes', 'is_preview']

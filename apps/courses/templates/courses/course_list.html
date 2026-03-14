@@ -4,7 +4,7 @@
 {% for course in courses %}
     <div>
         <h2>
-            <a href="{% url 'course_detail' course.id %}">
+            <a href="{{ course.get_absolute_url }}">
                 {{ course.title }}
             </a>
         </h2>

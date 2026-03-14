@@ -1,10 +1,15 @@
 {% extends "base.html" %}
 {% block content %}
 <h1>{{ lesson.title }}</h1>
+{% if course %}<p><a href="{{ course.get_absolute_url }}">← К курсу {{ course.title }}</a></p>{% endif %}
 
 <p>{{ lesson.content }}</p>
 
 {% if lesson.video_url %}
     <iframe width="560" height="315" src="{{ lesson.video_url }}" frameborder="0" allowfullscreen></iframe>
+{% endif %}
+
+{% if progress and progress.completed_at %}
+<p>✓ Урок пройден</p>
 {% endif %}
 {% endblock %}
